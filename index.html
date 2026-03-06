@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Timeline Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>CSV Timeline Viewer</h1>
+      <p class="subtitle">Upload a CSV file with a time column to generate an interactive timeline</p>
+    </header>
+
+    <section class="upload-section">
+      <div class="upload-box" id="dropZone">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <p>Drag & drop a CSV file here, or <label for="fileInput" class="file-label">browse</label></p>
+        <input type="file" id="fileInput" accept=".csv" hidden />
+        <p class="hint">CSV must have a column named <code>time</code>, <code>date</code>, or <code>timestamp</code></p>
+      </div>
+
+      <div class="sample-section">
+        <button id="loadSample" class="btn-secondary">Load Sample Data</button>
+      </div>
+    </section>
+
+    <section class="config-section" id="configSection" hidden>
+      <div class="config-row">
+        <div class="config-group">
+          <label for="timeColumn">Time Column</label>
+          <select id="timeColumn"></select>
+        </div>
+        <div class="config-group">
+          <label for="titleColumn">Title / Label Column</label>
+          <select id="titleColumn"></select>
+        </div>
+        <div class="config-group">
+          <label for="descColumn">Description Column (optional)</label>
+          <select id="descColumn">
+            <option value="">— none —</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label for="categoryColumn">Category Column (optional)</label>
+          <select id="categoryColumn">
+            <option value="">— none —</option>
+          </select>
+        </div>
+      </div>
+      <button id="buildBtn" class="btn-primary">Build Timeline</button>
+    </section>
+
+    <section id="timelineSection" hidden>
+      <div class="timeline-toolbar">
+        <input type="text" id="searchInput" placeholder="Search events…" />
+        <div class="filter-group" id="categoryFilters"></div>
+        <div class="zoom-group">
+          <label>Zoom</label>
+          <input type="range" id="zoomRange" min="60" max="300" value="120" step="10" />
+        </div>
+      </div>
+      <div class="timeline-container" id="timelineContainer">
+        <div class="timeline-axis" id="timelineAxis"></div>
+        <div class="timeline-events" id="timelineEvents"></div>
+      </div>
+    </section>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-time" id="modalTime"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <table class="modal-table" id="modalTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
